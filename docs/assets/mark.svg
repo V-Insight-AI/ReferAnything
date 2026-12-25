@@ -1,0 +1,11 @@
+<svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" fill="none">
+  <defs>
+    <linearGradient id="raMarkGrad" x1="16" y1="185" x2="202" y2="45" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0045AD"/>
+      <stop offset="50%" stop-color="#0162EC"/>
+      <stop offset="100%" stop-color="#0074FF"/>
+    </linearGradient>
+  </defs>
+  <path d="M 105 194 H 56 C 34 194 23 182 23 158 V 62 C 23 38 37 25 61 25 H 151 C 180 25 197 44 197 73 C 197 109 180 132 146 140 L 195 194" stroke="url(#raMarkGrad)" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="107" cy="92" r="25.5" stroke="url(#raMarkGrad)" stroke-width="21.5"/>
+</svg>

@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#003B73">
+<title>ReferAnything · Free-form Visual Grounding</title>
+<meta name="description" content="ReferAnything unifies precise object perception and complex relational reasoning via Anchor-Grounded Latent Reasoning (AGLR) and State-Guided Parallel Decoding (SGPD) across more than 30 benchmark settings.">
+<link rel="icon" href="assets/mark.svg?v=3" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=20">
+</head>
+<body>
+<header id="header">
+  <div class="bar">
+    <a class="brand" href="#top"><img src="assets/mark.svg?v=3" alt=""><span>Refer<b>Anything</b></span></a>
+    <nav id="nav" aria-label="Primary navigation"></nav>
+    <div class="header-actions">
+      <button type="button" id="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu"><i data-i="menu"></i></button>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+
+<aside class="side-nav" id="sideNav" aria-label="Page sections"></aside>
+
+<main>
+  <!-- HERO -->
+  <section id="top">
+    <div class="backdrop" aria-hidden="true">
+      <div class="aurora aurora-1"></div>
+      <div class="aurora aurora-2"></div>
+      <div class="aurora aurora-3"></div>
+      <canvas id="heroCanvas"></canvas>
+    </div>
+    <div class="intro">
+      <h1 class="hero-brand"><img class="hero-logo" src="assets/mark.svg?v=3" alt=""><span>Refer<span class="hero-anything">Anything</span></span></h1>
+      <p class="subtitle">
+        <span>Free-form Visual Grounding via <em class="hl-latent">Latent Reasoning</em> and <em class="hl-parallel">Parallel Decoding</em></span>
+      </p>
+      <div class="hero-typer" aria-label="Example grounding prompts">
+        <span class="typer-tag" id="typerTag">REFERRING</span>
+        <span class="typer-prompt">&gt;</span>
+        <span class="typer-text" id="typerText"></span><span class="typer-caret" aria-hidden="true"></span>
+      </div>
+      <div id="authors"></div>
+      <div class="affiliations">
+        <div><sup>1</sup><span>Xingchen AGI Lab, China Telecom Artificial Intelligence Technology (Beijing) Co., Ltd.</span></div>
+        <div><span><sup>2</sup><span>University of the Chinese Academy of Sciences</span></span><span><sup>3</sup><span>Xi’an Jiaotong University</span></span></div>
+      </div>
+      <div class="credits">
+        <span><sup>*</sup><span>Equal contribution</span></span>
+        <span><sup>†</sup><span>Project lead</span></span>
+        <span><sup>‡</sup><span>Corresponding authors</span></span>
+      </div>
+      <div class="resources">
+        <!-- Replace XXXX.XXXXX with the real arXiv ID once published -->
+        <a href="https://arxiv.org/abs/XXXX.XXXXX" class="primary" target="_blank" rel="noopener"><i data-i="paper"></i><span>Paper</span><em class="soon-badge">Soon</em></a>
+        <a href="https://github.com/V-Insight-AI/ReferAnything" target="_blank" rel="noopener"><i data-i="github"></i><span>Code</span></a>
+        <button type="button" data-resource="Models"><i data-i="box"></i><span>Models</span><em class="soon-badge">Soon</em></button>
+      </div>
+    </div>
+
+    <div id="teaser" aria-label="Featured examples"><div id="rail"></div></div>
+    <div class="controls" id="teaserControls">
+      <button type="button" id="prev" aria-label="Previous example"><i data-i="left"></i></button>
+      <div id="dots"></div>
+      <button type="button" id="next" aria-label="Next example"><i data-i="right"></i></button>
+      <button type="button" id="motion" aria-label="Pause"></button>
+    </div>
+  </section>
+
+  <!-- HIGHLIGHTS & ABSTRACT -->
+  <section id="overview">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow"><span>Highlights</span></div>
+        <h2>
+          <span>Unifying Perception and Reasoning in <span class="grad-text">One Model</span></span>
+        </h2>
+      </div>
+
+      <div class="stats reveal" data-stagger="1">
+        <a href="#method" class="stat-card spot">
+          <strong class="stat-val" data-count-text="2B / 4B">2B <em>/</em> 4B</strong>
+          <span>Model parameters</span>
+        </a>
+        <a href="#examples" class="stat-card spot">
+          <strong class="stat-val" data-count="10">10</strong>
+          <span>Grounding tasks</span>
+        </a>
+        <a href="#results" class="stat-card spot">
+          <strong class="stat-val" data-count="30" data-suffix="+">30+</strong>
+          <span>Evaluated benchmarks</span>
+        </a>
+      </div>
+
+      <div class="news reveal" data-stagger="2">
+        <span class="news-pill"><i aria-hidden="true"></i><b>News</b></span>
+        <time>2026.12.26</time>
+        <span class="news-text">Released the ReferAnything technical report.</span>
+      </div>
+
+      <div class="abstract reveal" data-stagger="3">
+        <h3 class="abstract-title"><span>Abstract</span></h3>
+        <div id="full"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- METHOD & INTERACTIVE LIVE STAGE -->
+  <section id="method" class="wash" aria-labelledby="methodTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow"><span>Method</span></div>
+        <h2 id="methodTitle">
+          <span>Extract Visual Evidence. <span class="grad-text">Decode All Boxes in Parallel.</span></span>
+        </h2>
+        <p class="lead">
+          <span>Anchor-Grounded Latent Reasoning (AGLR) constructs a text-latent trajectory of target phrases and region states to preserve region-specific visual evidence. State-Guided Parallel Decoding (SGPD) then recovers all target boxes in parallel through four geometry-constrained decision rounds.</span>
+        </p>
+      </div>
+
+      <!-- Architecture Diagram + Synced Interactive Concept Blocks -->
+      <div class="architecture reveal" id="architectureBox">
+        <div class="architecture-tools">
+          <div id="archModes" role="group" aria-label="Architecture modules">
+            <button type="button" aria-pressed="true">Model Design</button>
+            <button type="button" aria-pressed="false">AGLR</button>
+            <button type="button" aria-pressed="false">SGPD</button>
+            <button type="button" aria-pressed="false">Distance-Aware Loss</button>
+          </div>
+          <button type="button" id="methodZoom" aria-label="Expand architecture"><i data-i="expand"></i></button>
+        </div>
+        <div class="arch-image tilt">
+          <span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span>
+          <span class="corner bl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span>
+          <span class="arch-scanline" aria-hidden="true"></span>
+          <img width="2700" height="1433" loading="lazy" src="assets/method.webp?v=2" alt="ReferAnything model design">
+          <button type="button" class="arch-region" aria-label="Anchor-Grounded Latent Reasoning (AGLR)" aria-controls="anchor-demo"></button>
+          <button type="button" class="arch-region" aria-label="State-Guided Parallel Decoding (SGPD)" aria-controls="parallel-demo"></button>
+          <button type="button" class="arch-region" aria-label="Distance-Aware Loss" aria-controls="loss-demo"></button>
+          <span class="arch-focus" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <div id="steps" class="reveal">
+        <div class="concept spot" id="anchor-demo" role="button" tabindex="0">
+          <div class="concept-head">
+            <span class="ordinal">(a)</span>
+            <span class="concept-tag tag-lavender">5×5 Spatial Anchor</span>
+          </div>
+          <h3 class="concept-title">Anchor-Grounded Latent Reasoning (AGLR)</h3>
+          <p class="concept-copy">After each target phrase, AGLR predicts a coarse <strong>patch-level spatial anchor</strong> (<code style="font-family:var(--mono);font-size:.9em">&lt;P_c&gt;</code>) to trigger <strong>two continuous region latents</strong>, trained with visual and spatial supervision via an auxiliary region decoder to preserve region-specific visual evidence.</p>
+          <div class="concept-viz viz-aglr" id="vizAglr" aria-hidden="true"></div>
+        </div>
+
+        <div class="concept spot" id="parallel-demo" role="button" tabindex="0">
+          <div class="concept-head">
+            <span class="ordinal">(b)</span>
+            <span class="concept-tag tag-cobalt">R = 4 Parallel Rounds</span>
+          </div>
+          <h3 class="concept-title">State-Guided Parallel Decoding (SGPD)</h3>
+          <p class="concept-copy">Under a <strong>state-aware attention mask</strong>, SGPD isolates coordinate blocks (<code style="font-family:var(--mono);font-size:.9em">&lt;b_000&gt;</code>–<code style="font-family:var(--mono);font-size:.9em">&lt;b_999&gt;</code>) conditioned on their region states and recovers all boxes in parallel over <strong>four geometry-constrained decision rounds</strong>.</p>
+          <div class="concept-viz viz-sgpd" id="vizSgpd" aria-hidden="true"></div>
+        </div>
+
+        <div class="concept spot" id="loss-demo" role="button" tabindex="0">
+          <div class="concept-head">
+            <span class="ordinal">(c)</span>
+            <span class="concept-tag tag-teal">Gaussian · σ = 1.0</span>
+          </div>
+          <h3 class="concept-title">Distance-Aware Loss</h3>
+          <p class="concept-copy">During SGPD training, <strong>Gaussian soft targets</strong> (<code style="font-family:var(--mono);font-size:.9em">q<sub>σ</sub>(v|v*)</code>, <code style="font-family:var(--mono);font-size:.9em">σ = 1.0</code>) centered on quantized ground-truth coordinates replace one-hot labels, providing <strong>distance-aware supervision</strong> across the 1,000 coordinate bins.</p>
+          <div class="concept-viz gaussian-widget" id="gaussianWidget"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DATA & TRAINING -->
+  <section id="training">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow"><span>Data &amp; Training</span></div>
+        <h2>
+          <span>230M Samples<br><span class="grad-text">Three-Stage SFT &amp; Dual-Teacher RL</span></span>
+        </h2>
+      </div>
+
+      <div id="trainingTabs" class="tabs reveal"></div>
+      <div class="train reveal">
+        <div class="train-info">
+          <span class="train-kicker" id="trainKicker"></span>
+          <h3 id="trainTitle"></h3>
+          <p id="trainText"></p>
+          <div id="stages"></div>
+        </div>
+        <button type="button" class="figure-frame zoom-card" id="trainZoom" aria-label="Expand training diagram">
+          <img alt="" loading="lazy">
+          <span class="zoom-pill"><i data-i="expand"></i></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENCHMARK RESULTS -->
+  <section id="results" class="wash">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow"><span>Results</span></div>
+        <h2>
+          <span>Leading <span class="grad-text">Over 30 Benchmarks</span></span>
+        </h2>
+      </div>
+
+      <div class="results-grid reveal">
+        <div class="radar-card">
+          <div class="radar-head">
+            <span class="radar-title">12-Axis Capability Profile</span>
+            <span class="radar-hint">Hover for scores · Click spoke</span>
+          </div>
+          <div class="radar-stage">
+            <div id="chart"></div>
+            <div id="radarTooltip" class="radar-tooltip" hidden></div>
+          </div>
+          <div id="legend"></div>
+        </div>
+
+        <div class="benchmark">
+          <div class="bench-head">
+            <h3>Performance by benchmark</h3>
+          </div>
+          <div id="categories"></div>
+          <div id="benchmarks"></div>
+          <select id="benchmarkSelect" aria-label="Benchmark"></select>
+          <div class="measure">
+            <b id="measure" aria-live="polite"></b>
+          </div>
+          <div id="barChart"></div>
+          <div id="groups"></div>
+          <details class="value-details" id="valueDetails">
+            <summary><span>Value details</span></summary>
+            <div class="details-table-wrap" id="detailsTableWrap"></div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISUAL SHOWCASE -->
+  <section id="examples">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow"><span>Visualizations</span></div>
+        <h2>
+          <span>Visual Predictions <span class="grad-text">Across 10 Grounding Tasks</span></span>
+        </h2>
+      </div>
+
+      <div id="tasks" class="tabs sliding-tabs reveal"></div>
+
+      <div class="showcase-shell reveal">
+        <button type="button" class="sc-nav sc-prev" id="scPrev" aria-label="Scroll left"><i data-i="left"></i></button>
+        <div class="showcase-track" id="showcaseGrid"></div>
+        <button type="button" class="sc-nav sc-next" id="scNext" aria-label="Scroll right"><i data-i="right"></i></button>
+      </div>
+      <div class="sc-scroll-hint reveal">
+        <div class="sc-scroll-bar"><i id="scScrollFill"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CITATION -->
+  <section id="cite" class="wash">
+    <div class="wrap">
+      <div class="section-head reveal" style="margin-bottom:24px">
+        <div class="eyebrow"><span>Citation</span></div>
+      </div>
+      <div class="bib reveal">
+        <div class="bib-bar">
+          <span class="bib-lang">bibtex</span>
+          <a href="assets/referanything.bib" download><i data-i="download"></i><span>.bib</span></a>
+          <button type="button" id="copy"><i data-i="copy"></i><span>Copy</span></button>
+        </div>
+        <pre></pre>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <a class="brand" href="#top"><img src="assets/mark.svg?v=3" alt=""><span>Refer<b>Anything</b></span></a>
+  <span>© 2026 Xingchen AGI Lab, China Telecom</span>
+  <a href="#top" class="back-top">Back to top ↑</a>
+</footer>
+
+<dialog id="lightbox">
+  <button type="button" class="close" aria-label="Close"><i data-i="close"></i></button>
+  <div id="modal"></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="assets/authors.js"></script>
+<script src="assets/abstractText.js?v=2"></script>
+<script src="assets/citation.js"></script>
+<script src="assets/featured.js"></script>
+<script src="assets/showcase.js?v=5"></script>
+<script src="assets/results.js?v=4"></script>
+<script src="assets/icons.js"></script>
+<script src="benchmark.js?v=7"></script>
+<script src="app.js?v=24"></script>
+</body>
+</html>
